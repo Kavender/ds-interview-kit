@@ -47,7 +47,7 @@ st.caption(f"Dataset: **{cfg.label}** — {len(df):,} rows × {len(df.columns)} 
 
 # ── Tabs ──────────────────────────────────────────────────────────────────────
 tab_review, tab_bucket, tab_corr = st.tabs([
-    "Dataset Review", "Bucket Period", "Correlation",
+    "Dataset Review", "Time Series", "Correlation",
 ])
 
 # ── Tab 1: Dataset Review ─────────────────────────────────────────────────────
@@ -83,15 +83,22 @@ with tab_review:
             with row_cols[j]:
                 st.plotly_chart(figs[col], use_container_width=True)
 
-# ── Tab 2: Bucket Period ──────────────────────────────────────────────────────
+# ── Tab 2: Time Series ───────────────────────────────────────────────────────
 with tab_bucket:
-    st.subheader("Time-Series Bucketing")
+    st.subheader("Time Series Aggregation")
     date_candidates = [c for c in df.columns if pd.api.types.is_datetime64_any_dtype(df[c])]
     if not date_candidates:
-        date_candidates = [
-            c for c in df.columns
-            if df[c].dtype == object and pd.to_datetime(df[c], errors="coerce").notna().mean() > 0.8
-        ]
+        def _looks_like_dates(series: pd.Series) -> bool:
+            if not pd.api.types.is_string_dtype(series) and series.dtype != object:
+                return False
+            non_null = series.dropna()
+            if len(non_null) == 0:
+                return False
+            import warnings
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                return pd.to_datetime(non_null, errors="coerce").notna().mean() > 0.8
+        date_candidates = [c for c in df.columns if _looks_like_dates(df[c])]
 
     if not date_candidates:
         st.warning("No datetime column detected. Convert a column to datetime first.")
