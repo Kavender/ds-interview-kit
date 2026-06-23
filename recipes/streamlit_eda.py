@@ -44,7 +44,7 @@ tab_review, tab_bucket, tab_corr = st.tabs([
 # ── Tab 1: Dataset Review ─────────────────────────────────────────────────────
 with tab_review:
     st.subheader("Summary Statistics")
-    display_cols = cfg.default_display_cols or list(df.columns)
+    display_cols = [c for c in (cfg.default_display_cols or list(df.columns)) if c in df.columns]
     st.dataframe(df[display_cols].describe().T, use_container_width=True)
 
     st.subheader("Missing Values")
@@ -87,27 +87,30 @@ with tab_bucket:
     if not date_candidates:
         st.warning("No datetime column detected. Convert a column to datetime first.")
     else:
-        c1, c2, c3, c4 = st.columns(4)
-        date_col = c1.selectbox("Date column", date_candidates)
         numeric_cols = df.select_dtypes(include="number").columns.tolist()
-        metric_col = c2.selectbox("Metric column", numeric_cols)
-        granularity = c3.selectbox(
-            "Granularity",
-            options=["D", "W", "ME", "QE", "YE"],
-            format_func=lambda x: {"D": "Day", "W": "Week", "ME": "Month", "QE": "Quarter", "YE": "Year"}[x],
-            index=2,
-        )
-        agg_func = c4.selectbox("Aggregation", ["sum", "mean", "count", "min", "max"])
+        if not numeric_cols:
+            st.warning("No numeric columns found — cannot bucket a metric.")
+        else:
+            c1, c2, c3, c4 = st.columns(4)
+            date_col = c1.selectbox("Date column", date_candidates)
+            metric_col = c2.selectbox("Metric column", numeric_cols)
+            granularity = c3.selectbox(
+                "Granularity",
+                options=["D", "W", "ME", "QE", "YE"],
+                format_func=lambda x: {"D": "Day", "W": "Week", "ME": "Month", "QE": "Quarter", "YE": "Year"}[x],
+                index=2,
+            )
+            agg_func = c4.selectbox("Aggregation", ["sum", "mean", "count", "min", "max"])
 
-        bucketed = bucket_period_series(df, date_col, metric_col, granularity, agg_func)
-        fig = px.line(
-            bucketed, x=date_col, y=metric_col,
-            title=f"{metric_col} by {granularity} ({agg_func})",
-            markers=True,
-        )
-        st.plotly_chart(fig, use_container_width=True)
-        with st.expander("Show bucketed data"):
-            st.dataframe(bucketed, use_container_width=True)
+            bucketed = bucket_period_series(df, date_col, metric_col, granularity, agg_func)
+            fig = px.line(
+                bucketed, x=date_col, y=metric_col,
+                title=f"{metric_col} by {granularity} ({agg_func})",
+                markers=True,
+            )
+            st.plotly_chart(fig, use_container_width=True)
+            with st.expander("Show bucketed data"):
+                st.dataframe(bucketed, use_container_width=True)
 
 # ── Tab 3: Correlation ────────────────────────────────────────────────────────
 with tab_corr:
@@ -132,4 +135,7 @@ with tab_corr:
         st.subheader("Top Correlated Pairs")
         n_pairs = st.slider("Show top N pairs", min_value=3, max_value=20, value=10)
         pairs = top_correlated_pairs(corr, n=n_pairs)
-        st.dataframe(pairs.style.background_gradient(subset=["correlation"], cmap="RdBu_r"), use_container_width=True)
+        if pairs.empty:
+            st.info("No finite correlation pairs found.")
+        else:
+            st.dataframe(pairs.style.background_gradient(subset=["correlation"], cmap="RdBu_r"), use_container_width=True)
