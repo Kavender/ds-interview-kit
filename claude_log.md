@@ -5,6 +5,59 @@
 
 ---
 
+## 0. Pre-Setup: Tooling & Environment
+
+This project was scaffolded using the **ds-project-scaffold** skill from the [ds-assistant-skills](https://github.com/Kavender/ds-assistant-skills) plugin — a set of Claude Code superpowers for data science workflows.
+
+### Installing the plugin
+
+```bash
+# Install the plugin into Claude Code
+claude mcp add ds-assistant-skills https://github.com/Kavender/ds-assistant-skills
+```
+
+Or clone locally and add via settings:
+
+```bash
+git clone https://github.com/Kavender/ds-assistant-skills ~/.claude/plugins/ds-assistant-skills
+```
+
+Then restart Claude Code — skills are auto-discovered on session start.
+
+### Skills used
+
+| Skill | Trigger phrase | Purpose |
+|---|---|---|
+| `ds-project-scaffold` | `/ds-project-scaffold` | Generate repo layout, stubs, and recipe files for a DS take-home |
+| *(inline plan)* | `subagent-driven-development` | Built `recipes/streamlit_eda.py` — 3-tab EDA app (dataset review, bucket period, correlation) |
+
+### How scaffolding was invoked
+
+The scaffold was triggered by typing the skill name in the Claude Code prompt:
+
+```
+/ds-project-scaffold
+```
+
+Claude then asked clarifying questions (problem type, time budget, preferred stack) and generated:
+- `notebooks/` with starter EDA and modeling stubs
+- `src/` with modular pipeline stubs
+- `recipes/` with step-by-step task prompts
+- `claude_log.md` (this file) for conversation tracking
+- `APPROACH.md` for methodology notes
+
+### EDA Streamlit app
+
+A generic EDA app was added at `recipes/streamlit_eda.py` using the `superpowers:subagent-driven-development` skill. Launch with:
+
+```bash
+PYTHONPATH=src uv run streamlit run recipes/streamlit_eda.py
+```
+
+Accepts CSV, Parquet, and JSON. Three tabs: dataset review (distributions, missing values), bucket period (time-series resampling), and correlation analysis.
+
+---
+
 ## 1. Problem Understanding
 
 **Prompt:**
