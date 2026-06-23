@@ -19,18 +19,20 @@ st.title("EDA Explorer")
 # ── Sidebar: data source ──────────────────────────────────────────────────────
 with st.sidebar:
     st.header("Data Source")
-    upload = st.file_uploader("Upload CSV or Parquet", type=["csv", "parquet"])
+    upload = st.file_uploader("Upload CSV, Parquet, or JSON", type=["csv", "parquet", "json"])
     view_name = st.text_input("Dataset view name (optional)", value="custom_default")
 
 df: pd.DataFrame | None = None
 if upload is not None:
     if upload.name.endswith(".parquet"):
         df = pd.read_parquet(io.BytesIO(upload.read()))
+    elif upload.name.endswith(".json"):
+        df = pd.read_json(upload)
     else:
         df = pd.read_csv(upload)
 
 if df is None:
-    st.info("Upload a CSV or Parquet file to get started.")
+    st.info("Upload a CSV, Parquet, or JSON file to get started.")
     st.stop()
 
 cfg = get_config_for_view(view_name)
