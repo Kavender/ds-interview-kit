@@ -1,0 +1,35 @@
+# Data — never commit raw or processed data
+data/raw/
+data/processed/
+
+# Model artifacts
+*.pkl
+*.pt
+*.ckpt
+*.h5
+*.safetensors
+*.onnx
+*.joblib
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

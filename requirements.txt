@@ -1,0 +1,26 @@
+# Core data
+pandas
+numpy
+scipy
+
+# ML
+scikit-learn
+lightgbm
+statsmodels
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# LLM / HuggingFace
+anthropic
+openai
+transformers
+datasets
+huggingface_hub
+
+# Utilities
+python-dotenv
+tqdm
+joblib
