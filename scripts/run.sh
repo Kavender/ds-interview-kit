@@ -8,10 +8,10 @@ set -euo pipefail
 case "${1:-}" in
   eda-app)
     echo "Launching EDA Streamlit app..."
-    PYTHONPATH=src .venv/bin/streamlit run recipes/streamlit_eda.py
+    PYTHONPATH=src uv run streamlit run recipes/streamlit_eda.py
     ;;
   *)
     echo "Running clarasight interview solution..."
-    python -m src.clarasight.main "$@"
+    PYTHONPATH=src uv run python -m clarasight.main "$@"
     ;;
 esac
