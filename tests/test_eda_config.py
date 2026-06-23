@@ -8,12 +8,16 @@ def test_default_config_fields():
     assert _DEFAULT_CUSTOM_CONFIG.default_display_cols == []
 
 
-def test_known_view_returns_registered_config():
-    from clarasight.eda_config import DATASET_CONFIG, DatasetConfig
-    DATASET_CONFIG["test_view"] = DatasetConfig(
-        label="Test",
-        percentile_cols=["score"],
-        default_display_cols=["id", "score"],
+def test_known_view_returns_registered_config(monkeypatch):
+    from clarasight.eda_config import DATASET_CONFIG
+    monkeypatch.setitem(
+        DATASET_CONFIG,
+        "test_view",
+        DatasetConfig(
+            label="Test",
+            percentile_cols=["score"],
+            default_display_cols=["id", "score"],
+        ),
     )
     cfg = get_config_for_view("test_view")
     assert cfg.label == "Test"
