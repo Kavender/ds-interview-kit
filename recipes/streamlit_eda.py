@@ -4,8 +4,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from clarasight.eda_config import get_config_for_view
-from clarasight.eda_views import (
+from clarasight.eda import (
+    get_config_for_view,
     bucket_period_series,
     correlation_matrix,
     distribution_figures,

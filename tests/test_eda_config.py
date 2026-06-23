@@ -1,5 +1,5 @@
 import pytest
-from clarasight.eda_config import DatasetConfig, get_config_for_view, _DEFAULT_CUSTOM_CONFIG
+from clarasight.eda.config import DatasetConfig, get_config_for_view, _DEFAULT_CUSTOM_CONFIG
 
 
 def test_default_config_fields():
@@ -9,7 +9,7 @@ def test_default_config_fields():
 
 
 def test_known_view_returns_registered_config(monkeypatch):
-    from clarasight.eda_config import DATASET_CONFIG
+    from clarasight.eda.config import DATASET_CONFIG
     monkeypatch.setitem(
         DATASET_CONFIG,
         "test_view",
