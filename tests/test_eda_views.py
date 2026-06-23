@@ -88,3 +88,35 @@ def test_top_correlated_pairs_returns_sorted_pairs(sample_df):
     assert "correlation" in pairs.columns
     abs_vals = pairs["correlation"].abs().tolist()
     assert abs_vals == sorted(abs_vals, reverse=True)
+
+
+def test_missing_value_summary_on_empty_df():
+    result = missing_value_summary(pd.DataFrame())
+    assert isinstance(result, pd.DataFrame)
+    assert len(result) == 0
+
+
+def test_missing_value_summary_on_complete_df(sample_df):
+    complete = sample_df.dropna()
+    result = missing_value_summary(complete)
+    assert len(result) == 0
+
+
+def test_top_correlated_pairs_single_column(sample_df):
+    corr = correlation_matrix(sample_df[["revenue"]])
+    pairs = top_correlated_pairs(corr, n=5)
+    assert isinstance(pairs, pd.DataFrame)
+    assert len(pairs) == 0
+
+
+def test_top_correlated_pairs_n_larger_than_pairs(sample_df):
+    # only 2 numeric cols → only 1 unique pair
+    corr = correlation_matrix(sample_df[["revenue", "clicks"]])
+    pairs = top_correlated_pairs(corr, n=100)
+    assert len(pairs) == 1  # only one unique pair possible
+
+
+def test_top_correlated_pairs_dedup_invariant(sample_df):
+    corr = correlation_matrix(sample_df, method="pearson")
+    pairs = top_correlated_pairs(corr, n=10)
+    assert (pairs["col_a"] < pairs["col_b"]).all()
