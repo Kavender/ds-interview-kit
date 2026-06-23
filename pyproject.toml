@@ -26,6 +26,7 @@ dependencies = [
     "python-dotenv",
     "tqdm",
     "joblib",
+    "openpyxl>=3.1.5",
 ]
 
 [tool.uv]
