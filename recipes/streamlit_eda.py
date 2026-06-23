@@ -29,7 +29,12 @@ if upload is not None:
     elif upload.name.endswith(".json"):
         df = pd.read_json(upload)
     elif upload.name.endswith((".xlsx", ".xls")):
-        df = pd.read_excel(upload)
+        excel_bytes = io.BytesIO(upload.read())
+        sheet_names = pd.ExcelFile(excel_bytes).sheet_names
+        with st.sidebar:
+            sheet = st.selectbox("Sheet", sheet_names)
+        excel_bytes.seek(0)
+        df = pd.read_excel(excel_bytes, sheet_name=sheet)
     else:
         df = pd.read_csv(upload)
 
