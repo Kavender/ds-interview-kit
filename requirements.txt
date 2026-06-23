@@ -12,6 +12,7 @@ statsmodels
 matplotlib
 seaborn
 plotly
+streamlit
 
 # LLM / HuggingFace
 anthropic
