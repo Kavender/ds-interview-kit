@@ -1,7 +1,7 @@
 """Inference entrypoint."""
 import pandas as pd
 from pathlib import Path
-from .model import load
+from model import load
 
 
 def predict(input_path: str | Path, model_path: str | Path) -> pd.DataFrame:

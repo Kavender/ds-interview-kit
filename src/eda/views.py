@@ -22,7 +22,7 @@ def distribution_figures(df: pd.DataFrame) -> dict[str, go.Figure]:
     figs: dict[str, go.Figure] = {}
     for col in df.select_dtypes(include="number").columns:
         figs[col] = px.histogram(df, x=col, title=f"Distribution: {col}", nbins=40)
-    for col in df.select_dtypes(include=["str", "category"]).columns:
+    for col in df.select_dtypes(include=["object", "category"]).columns:
         counts = df[col].value_counts().reset_index()
         counts.columns = [col, "count"]
         figs[col] = px.bar(counts, x=col, y="count", title=f"Distribution: {col}")
@@ -38,7 +38,7 @@ def bucket_period_series(
 ) -> pd.DataFrame:
     """Resample a metric column to a coarser time granularity.
 
-    granularity: pandas offset alias — 'D', 'W', 'ME', 'QE', 'YE'
+    granularity: pandas offset alias — 'D', 'W', 'M', 'Q', 'Y'
     agg_func: 'sum' | 'mean' | 'count' | 'min' | 'max'
     """
     ts = df[[date_col, metric_col]].copy()

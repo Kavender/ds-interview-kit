@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 import pytest
-from clarasight.eda.views import (
+from eda.views import (
     missing_value_summary,
     distribution_figures,
     bucket_period_series,

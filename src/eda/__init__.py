@@ -1,5 +1,5 @@
-from clarasight.eda.config import DatasetConfig, DATASET_CONFIG, get_config_for_view
-from clarasight.eda.views import (
+from eda.config import DatasetConfig, DATASET_CONFIG, get_config_for_view
+from eda.views import (
     missing_value_summary,
     distribution_figures,
     bucket_period_series,

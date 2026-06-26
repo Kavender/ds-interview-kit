@@ -1,16 +1,17 @@
 [project]
-name = "clarasight-interview"
-version = "0.1.0"
+name = "ds-interview-kit"
+version = "1.0.0"
 requires-python = ">=3.11"
 dependencies = [
     # Core data
-    "pandas",
+    "pandas>=2.2",
     "numpy",
     "scipy",
     # ML
     "scikit-learn",
     "lightgbm",
     "statsmodels",
+    "mljar-supervised",
     # Visualization
     "matplotlib",
     "seaborn",
@@ -36,6 +37,9 @@ package = false
 dev = [
     "pytest",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
 
 [build-system]
 requires = ["hatchling"]

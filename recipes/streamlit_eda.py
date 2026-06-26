@@ -1,10 +1,14 @@
 """Generic EDA Streamlit app. Run with: streamlit run recipes/streamlit_eda.py"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+
 import io
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from clarasight.eda import (
+from eda import (
     get_config_for_view,
     bucket_period_series,
     correlation_matrix,
@@ -112,8 +116,8 @@ with tab_bucket:
             metric_col = c2.selectbox("Metric column", numeric_cols)
             granularity = c3.selectbox(
                 "Granularity",
-                options=["D", "W", "ME", "QE", "YE"],
-                format_func=lambda x: {"D": "Day", "W": "Week", "ME": "Month", "QE": "Quarter", "YE": "Year"}[x],
+                options=["D", "W", "M", "Q", "Y"],
+                format_func=lambda x: {"D": "Day", "W": "Week", "M": "Month", "Q": "Quarter", "Y": "Year"}[x],
                 index=2,
             )
             agg_func = c4.selectbox("Aggregation", ["sum", "mean", "count", "min", "max"])

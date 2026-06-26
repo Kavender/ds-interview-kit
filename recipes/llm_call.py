@@ -46,8 +46,3 @@ def get_embeddings(texts: list[str], model_name: str = "sentence-transformers/al
     embeddings = output.last_hidden_state[:, 0, :].numpy()
     return embeddings.tolist()
 
-
-# --- Quick test ---
-if __name__ == "__main__":
-    result = call_claude("Summarize what Clarasight does in one sentence.")
-    print(result)
